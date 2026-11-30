@@ -18,7 +18,7 @@ import time
 
 PRED = re.compile(r"PRED,tick_ms=(\d+),fill=(\d+),pred=(\d+),shown=(\d+)")
 FIELDS = ["trial_id", "expected", "start_utc", "seconds", "n_pred", "correct_frac",
-          "final_shown", "first_correct_s", "verdict", "notes"]
+          "final_shown", "first_correct_s", "verdict", "risk_lines", "notes"]
 
 
 def evaluate(samples, expected, seconds):
@@ -29,7 +29,8 @@ def evaluate(samples, expected, seconds):
     first = next((t for t, s in ready if s == expected), None)
     final = samples[-1][2] if samples else 255
     verdict = "correct" if (late and frac >= 0.8 and final == expected) else "wrong"
-    return frac, final, first, verdict
+    risk_lines = sum(1 for _, _, s in samples if s == 2)
+    return frac, final, first, verdict, risk_lines
 
 
 def main():
@@ -79,9 +80,9 @@ def main():
                 if m:
                     samples.append((time.time() - t0, int(m.group(2)), int(m.group(4))))
     open(os.path.join(a.out, f"trial_{tid}.log"), "w", encoding="utf-8").write("\n".join(raw) + "\n")
-    frac, final, first, verdict = evaluate(samples, a.state, a.seconds)
+    frac, final, first, verdict, risk_lines = evaluate(samples, a.state, a.seconds)
     row = [tid, a.state, start_utc, a.seconds, len(samples), f"{frac:.2f}", final,
-           "" if first is None else f"{first:.1f}", verdict, a.notes]
+           "" if first is None else f"{first:.1f}", verdict, risk_lines, a.notes]
     new = not os.path.exists(csv_path)
     with open(csv_path, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -89,7 +90,7 @@ def main():
             w.writerow(FIELDS)
         w.writerow(row)
     print(f"{tid}: {verdict}  (shown correct {frac * 100:.0f} % of the time after 20 s, "
-          f"final shown={final}, first correct at {row[7] or 'never'} s)")
+          f"final shown={final}, first correct at {row[7] or 'never'} s, risk_lines={risk_lines})")
 
 
 if __name__ == "__main__":

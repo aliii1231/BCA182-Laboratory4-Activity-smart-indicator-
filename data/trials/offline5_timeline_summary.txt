@@ -1,0 +1,41 @@
+duration (board ticks)  : 299 s
+PRED lines              : 300 (expected about 299)
+max gap between PRED    : 1002 ms
+gaps over 1500 ms       : 0
+possible hangs (>5 s)   : 0
+board restarts (tick drop): 0
+PRED lines with fault=1 : 0
+shown-state histogram   : 0:205, 1:36, 2:59
+displayed-state changes : 15; runs shorter than 5 s: 5
+  t=     0 s  SAFE   108.0 s
+  t=   108 s  OPEN     3.0 s   <- short
+  t=   111 s  RISK     4.0 s   <- short
+  t=   115 s  OPEN     5.0 s
+  t=   120 s  SAFE    10.0 s
+  t=   130 s  OPEN    10.0 s
+  t=   140 s  SAFE     4.0 s   <- short
+  t=   144 s  OPEN    10.0 s
+  t=   154 s  SAFE    12.0 s
+  t=   166 s  OPEN     3.0 s   <- short
+  t=   169 s  RISK    10.0 s
+  t=   179 s  OPEN     5.0 s
+  t=   184 s  RISK    14.0 s
+  t=   198 s  SAFE     2.0 s   <- short
+  t=   200 s  RISK    31.0 s
+  t=   231 s  SAFE    68.0 s
+PRODUCT lines           : 30
+max dropped samples     : 0
+min stack high-water    : sensor=109 infer=148 ui=264 console=272 words
+free heap first/last/min: 15288 / 15288 / 15288 bytes  (change first->last: +0)
+BUTTON events           : 4
+  with a UI response <=500 ms: 4, max delay 3 ms
+  without a UI line     : 0 (masks []; RIGHT on the product page and LEFT without an alarm are expected to have none)
+state changes (LAT)     : 15; sample_to_pred median 13 ms, max 14 ms; sample_to_lcd median 41 ms, max 47 ms
+what-if: displayed-state changes if the confirmation count were N (replay of the logged pred values; N=2 is the current firmware)
+  N= 2: 15 changes, 5 runs under 5 s, extra detection delay vs N=2: 0 s
+  N= 3: 13 changes, 4 runs under 5 s, extra detection delay vs N=2: 1 s
+  N= 4:  9 changes, 2 runs under 5 s, extra detection delay vs N=2: 2 s
+  N= 5:  6 changes, 0 runs under 5 s, extra detection delay vs N=2: 3 s
+  N= 6:  4 changes, 0 runs under 5 s, extra detection delay vs N=2: 4 s
+  N= 8:  4 changes, 0 runs under 5 s, extra detection delay vs N=2: 6 s
+  N=10:  4 changes, 0 runs under 5 s, extra detection delay vs N=2: 8 s

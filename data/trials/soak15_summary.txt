@@ -1,0 +1,12 @@
+duration (board ticks)  : 899 s
+PRED lines              : 900 (expected about 899)
+max gap between PRED    : 1002 ms
+gaps over 1500 ms       : 0
+possible hangs (>5 s)   : 0
+board restarts (tick drop): 0
+PRED lines with fault=1 : 0
+shown-state histogram   : 0:900
+PRODUCT lines           : 90
+max dropped samples     : 0
+min stack high-water    : sensor=109 infer=148 ui=264 console=272 words
+min free heap ever      : 15288 bytes
